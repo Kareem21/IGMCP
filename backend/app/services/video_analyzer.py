@@ -218,97 +218,68 @@ class VideoAnalyzer:
             """,
 
             "editing_analysis": """
-                Perform a DEEP EDITING ANALYSIS of this video, focusing exclusively on editing techniques and style:
+                Analyze this video's editing style and provide a STEP-BY-STEP GUIDE to replicate it.
 
-                ## 1. CUT TYPES AND TRANSITIONS
-                - **Cuts Used**: Identify all types (jump cuts, match cuts, L-cuts, J-cuts, smash cuts, cross cuts)
-                - **Cut Frequency**: Approximately how many cuts per minute? Is the video fast or slow-paced?
-                - **Transitions**: Types used (straight cuts, dissolve/fade, wipe, dip to black, etc.)
-                - **Cut Patterns**: Does the editor follow any rhythmic or musical pattern?
+                ## 1. EDITING STYLE OVERVIEW (2-3 sentences)
+                - Overall style: Fast/slow pacing, energy level, platform influence (YouTube/TikTok/Instagram)
+                - Cut frequency: Approximate cuts per minute
+                - Main editing techniques used (jump cuts, L-cuts, J-cuts, match cuts, etc.)
 
-                ## 2. RHYTHM AND PACING (SPEED)
-                - **Overall Speed**: Fast/dynamic editing vs slow/contemplative
-                - **Rhythm Variation**: How the pace changes throughout the video
-                - **Cut Timing**: Cuts on the beat of music? Audio synchronization?
-                - **Average Take Duration**: Short takes (<2s) vs long takes (>5s)
-                - **Acceleration/Deceleration**: Moments where pace intentionally changes
+                ## 2. HOW TO REPLICATE THIS EDITING
 
-                ## 3. EDITING STYLE
-                - **General Style**: Cinematic, documentary, music video, vlog, tutorial, corporate
-                - **Influences**: Resembles YouTube/TikTok/Instagram editing? Specific creator's style?
-                - **Continuity**: Invisible editing (smooth continuity) or visible jump cuts?
-                - **Energy**: High energy (MTV style) vs calm (documentary)
+                ### Step 1: PRE-PRODUCTION SETUP
+                - **Software needed**: Which editing software (Premiere, Final Cut, DaVinci, CapCut)
+                - **Assets to prepare**: What footage types you'll need (A-roll, B-roll, etc.)
+                - **Skill level required**: Beginner/Intermediate/Advanced
 
-                ## 4. B-ROLL AND SECONDARY FOOTAGE
-                - **B-Roll Usage**: Frequency and purpose of B-roll
-                - **B-Roll Types**: Coverage footage, visual illustrations, stock footage
-                - **Integration**: How B-roll connects with main narrative
-                - **Timing**: When and for how long B-roll appears
+                ### Step 2: CUTTING & PACING
+                - **Cut timing**: Exactly how often to cut (e.g., "cut every 2-3 seconds" or "cut on music beats")
+                - **Cut types to use**: Which specific cuts to apply when (jump cuts for energy, L-cuts for flow, etc.)
+                - **Pacing pattern**: How to vary rhythm throughout (e.g., "fast cuts for first 10s, then slow down")
+                - **Timestamps examples**: Point to specific moments (MM:SS) showing key cutting techniques
 
-                ## 5. EDITING EFFECTS
-                - **Speed Ramping**: Slow motion or time lapse?
-                - **Dynamic Zoom**: Artificial zooms in editing (punch-ins)
-                - **Reframing**: Post-production frame repositioning
-                - **Glitches/VHS/Retro**: Stylistic distortion effects
-                - **Split Screen**: Multiple simultaneous images
+                ### Step 3: VISUAL EFFECTS & MOTION
+                - **Zooms/Punch-ins**: When and how much to zoom (e.g., "1.2x punch-in on key words")
+                - **Speed effects**: Where to use slow-mo or speed ramps
+                - **Transitions**: Which transitions to use between scenes (straight cut, fade, dissolve)
+                - **B-roll integration**: When to cut away to B-roll and for how long
 
-                ## 6. COLOR TREATMENT (COLOR GRADING)
-                - **Color Palette**: Warm/cold colors, high/low saturation
-                - **LUT or Preset**: Seems to use specific preset? (teal & orange, vintage, etc.)
-                - **Consistency**: Consistent grading or varies by scene?
-                - **Mood/Atmosphere**: How color affects the video's feeling
+                ### Step 4: COLOR GRADING
+                - **Color treatment**: Specific LUT/preset to use (e.g., "teal & orange", "high contrast vintage")
+                - **Settings**: Approximate saturation, contrast, warmth levels
+                - **Tools**: Free presets or plugins that achieve this look
 
-                ## 7. GRAPHIC ELEMENTS AND MOTION GRAPHICS
-                - **Text Overlays**: Titles, captions, on-screen keywords
-                - **Lower Thirds**: People identification or information
-                - **Animations**: Motion graphics, animated icons, graphics
-                - **Graphics Style**: Minimalist, bold, retro, modern
+                ### Step 5: GRAPHICS & TEXT
+                - **Text style**: Font type, size, animation style (kinetic text, static, fade-in)
+                - **Placement**: Where text appears on screen
+                - **Timing**: How long text stays visible
 
-                ## 8. CAMERA WORK (Shooting Style)
-                - **Shot Types**: Close-ups, medium shots, wide shots - proportion of each
-                - **Camera Movement**: Handheld/shaky, gimbal/stabilized, tripod/static
-                - **Camera Angles**: Eye-level, low angle, high angle, dutch angle
-                - **Shooting Quality**: Professional quality, semi-pro, smartphone
+                ### Step 6: AUDIO EDITING
+                - **Music selection**: Type of background music (energetic, calm, lo-fi, etc.)
+                - **Sound effects**: Which SFX to add (whooshes on cuts, hits on text, etc.)
+                - **Mixing levels**: Rough volume levels (music vs voice)
 
-                ## 9. AUDIO EDITING
-                - **Sound Mixing**: Balance between voice, music, and effects
-                - **Sound Design**: Sound effects (whooshes, hits, impacts)
-                - **Music**: How music influences editing rhythm
-                - **Voice Treatment**: Voice processing (compression, EQ, reverb)
+                ## 3. KEY TIMESTAMPS TO STUDY
+                List 3-5 specific timestamps (MM:SS) showing the best examples of:
+                - The cutting style
+                - Visual effects usage
+                - B-roll integration
+                - Any unique techniques
 
-                ## 10. ADVANCED TECHNIQUES
-                - **Parallel Montage**: Intercutting between multiple narrative lines
-                - **Mise-en-scène**: Scene composition and art direction
-                - **Visual Storytelling**: How editing tells the story visually
-                - **Retention Tricks**: Techniques to maintain attention (pattern interrupt, curiosity gaps)
+                ## 4. QUICK REPLICATION CHECKLIST
+                Provide a numbered checklist (5-7 items) someone can follow to achieve this style, e.g.:
+                1. Cut every 2-3 seconds for high energy
+                2. Apply teal & orange LUT in color grading
+                3. Add 1.2x punch-in zoom on keywords
+                4. Insert whoosh sound effect on every cut
+                5. Use kinetic text for emphasis (2-3 times per video)
 
-                ## 11. COMPARATIVE ANALYSIS
-                - **Style References**: This editing style resembles which creator, film, or platform?
-                - **Trends**: Uses current editing trends? (TikTok cuts, YouTube pacing)
-                - **Originality**: What is unique about this editing?
-
-                ## 12. METRICS AND PATTERNS
-                - **ASL (Average Shot Length)**: Average duration of each shot
-                - **Cuts per Minute**: Cuts per minute (CPM)
-                - **Screen Time Distribution**: Time distribution among different shot types
-                - **Pattern Recognition**: Repeated editing patterns
-
-                ## 13. PRACTICAL INSIGHTS FOR REPLICATION
-                - **Likely Software**: What software was likely used (Premiere, Final Cut, DaVinci, CapCut)
-                - **Skill Level**: Basic, intermediate, or advanced editing?
-                - **Estimated Time**: How long would it take to edit something similar
-                - **Replication Tips**: How an editor could replicate this style
-                - **Presets/Plugins**: Possible presets or plugins used
-
-                ## 14. TEMPORAL ANALYSIS WITH TIMESTAMPS
-                Provide a timeline with timestamps (MM:SS) showing:
-                - Significant changes in editing style
-                - Particularly notable editing moments
-                - Specific examples of techniques mentioned above
-
-                **IMPORTANT**: Be EXTREMELY specific and detailed. Use concrete examples with timestamps.
-                Think like a professional editor analyzing another editor's work to learn and replicate the style.
-                Format your response clearly and in a structured manner.
+                **IMPORTANT**:
+                - Focus on ACTIONABLE steps, not just descriptions
+                - Include specific numbers (cut frequency, zoom amount, timing)
+                - Mention free tools/presets where possible
+                - Use timestamps to show examples
+                - Think: "If I follow these exact steps, can I replicate this?"
             """
         }
         
@@ -333,13 +304,13 @@ class VideoAnalyzer:
             import re
 
             patterns = {
-                "resumo": r"\*\*Resumo Geral\*\*:?\s*(.*?)(?=\*\*|$)",
-                "visual": r"\*\*Análise Visual\*\*:?\s*(.*?)(?=\*\*|$)",
-                "audio": r"\*\*Análise de Áudio\*\*:?\s*(.*?)(?=\*\*|$)",
-                "edicao": r"\*\*Análise de Edição\*\*:?\s*(.*?)(?=\*\*|$)",
-                "temas": r"\*\*Temas e Mensagens\*\*:?\s*(.*?)(?=\*\*|$)",
-                "timestamps": r"\*\*Timestamps Importantes\*\*:?\s*(.*?)(?=\*\*|$)",
-                "insights": r"\*\*Insights e Análise\*\*:?\s*(.*?)(?=\*\*|$)"
+                "summary": r"\*\*General Summary\*\*:?\s*(.*?)(?=\*\*|$)",
+                "visual": r"\*\*Visual Analysis\*\*:?\s*(.*?)(?=\*\*|$)",
+                "audio": r"\*\*Audio Analysis\*\*:?\s*(.*?)(?=\*\*|$)",
+                "editing": r"\*\*Editing Analysis\*\*:?\s*(.*?)(?=\*\*|$)",
+                "themes": r"\*\*Themes and Messages\*\*:?\s*(.*?)(?=\*\*|$)",
+                "timestamps": r"\*\*Important Timestamps\*\*:?\s*(.*?)(?=\*\*|$)",
+                "insights": r"\*\*Insights and Analysis\*\*:?\s*(.*?)(?=\*\*|$)"
             }
 
             for key, pattern in patterns.items():
@@ -352,20 +323,10 @@ class VideoAnalyzer:
             import re
 
             patterns = {
-                "cortes_transicoes": r"## 1\. TIPOS DE CORTES E TRANSIÇÕES\s*(.*?)(?=##|$)",
-                "ritmo_pacing": r"## 2\. RITMO E PACING.*?\s*(.*?)(?=##|$)",
-                "estilo": r"## 3\. ESTILO DE EDIÇÃO\s*(.*?)(?=##|$)",
-                "broll": r"## 4\. B-ROLL E FOOTAGE SECUNDÁRIO\s*(.*?)(?=##|$)",
-                "efeitos": r"## 5\. EFEITOS DE EDIÇÃO\s*(.*?)(?=##|$)",
-                "color_grading": r"## 6\. TRATAMENTO DE COR.*?\s*(.*?)(?=##|$)",
-                "graficos": r"## 7\. ELEMENTOS GRÁFICOS.*?\s*(.*?)(?=##|$)",
-                "camera": r"## 8\. TRABALHO DE CÂMERA.*?\s*(.*?)(?=##|$)",
-                "audio": r"## 9\. EDIÇÃO DE ÁUDIO\s*(.*?)(?=##|$)",
-                "tecnicas_avancadas": r"## 10\. TÉCNICAS AVANÇADAS\s*(.*?)(?=##|$)",
-                "comparativa": r"## 11\. ANÁLISE COMPARATIVA\s*(.*?)(?=##|$)",
-                "metricas": r"## 12\. MÉTRICAS E PADRÕES\s*(.*?)(?=##|$)",
-                "replicacao": r"## 13\. INSIGHTS PRÁTICOS PARA REPLICAÇÃO\s*(.*?)(?=##|$)",
-                "timeline": r"## 14\. ANÁLISE TEMPORAL COM TIMESTAMPS\s*(.*?)(?=##|$)"
+                "style_overview": r"## 1\. EDITING STYLE OVERVIEW.*?\s*(.*?)(?=##|$)",
+                "how_to_replicate": r"## 2\. HOW TO REPLICATE THIS EDITING\s*(.*?)(?=## 3\.|$)",
+                "key_timestamps": r"## 3\. KEY TIMESTAMPS TO STUDY\s*(.*?)(?=## 4\.|$)",
+                "replication_checklist": r"## 4\. QUICK REPLICATION CHECKLIST\s*(.*?)(?=##|$)"
             }
 
             for key, pattern in patterns.items():

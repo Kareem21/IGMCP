@@ -29,7 +29,8 @@ Transform Instagram videos into actionable insights using AI:
 - **`stats://system`** - Real-time system statistics
 
 ### 🎯 **Analysis Types**
-- **Comprehensive** - Full analysis with transcription, visual description, and insights
+- **Comprehensive** - Full analysis with transcription, visual description, editing style, and insights
+- **Editing Analysis** ⭐ **NEW!** - Deep dive into editing techniques with step-by-step replication guide
 - **Transcription** - Audio-to-text conversion only
 - **Visual Description** - Detailed visual content analysis
 - **Summary** - Concise content overview
@@ -110,6 +111,62 @@ Describe the visual content of this video: https://www.instagram.com/reel/DMiEEm
 ```
 **Result**: Scene-by-scene visual descriptions
 
+### 🎬 Editing Analysis (NEW!)
+```
+Analyze the editing style of this video and tell me how to replicate it: https://www.instagram.com/reel/DMiEEmlMI7J/
+```
+**Result**: Step-by-step editing guide including:
+- Cut frequency and timing (e.g., "cut every 2-3 seconds")
+- Specific editing techniques to use (jump cuts, L-cuts, punch-ins)
+- Software and tools needed (Premiere, CapCut, etc.)
+- Color grading settings (LUTs, saturation levels)
+- Text overlay styles and timing
+- Sound effects to add (whooshes, hits)
+- Quick replication checklist (5-7 actionable steps)
+- Timestamps showing key editing moments
+
+**Example Output:**
+```
+## EDITING STYLE OVERVIEW
+Fast-paced TikTok-style editing with 40-45 cuts per minute. Uses jump cuts, punch-in zooms, and kinetic text.
+
+## HOW TO REPLICATE
+
+### Step 1: PRE-PRODUCTION SETUP
+- Software needed: CapCut or Premiere Pro
+- Skill level: Intermediate
+
+### Step 2: CUTTING & PACING
+- Cut every 2-3 seconds on average
+- Use jump cuts for 80% of cuts
+- Sync major cuts to music beats (0:15, 0:30, 0:45)
+
+### Step 3: VISUAL EFFECTS
+- Add 1.2x punch-in zoom on keywords
+- Apply speed ramp slow-mo at 0:22
+
+### Step 4: COLOR GRADING
+- Apply "Teal & Orange" LUT
+- Boost saturation to +20
+
+### Step 5: GRAPHICS & TEXT
+- Use bold sans-serif font (Montserrat)
+- Kinetic text animation (bounce-in effect)
+- Display for 1-2 seconds maximum
+
+### Step 6: AUDIO EDITING
+- Add whoosh SFX on every cut
+- Background music at -18dB
+- Voice at -12dB
+
+## QUICK REPLICATION CHECKLIST
+1. Cut every 2-3 seconds
+2. Apply Teal & Orange LUT
+3. Add 1.2x zoom on keywords
+4. Insert whoosh on cuts
+5. Use kinetic text 3-4 times
+```
+
 ### 📊 Batch Analysis
 ```
 Analyze these 5 Instagram videos and compare their content themes:
@@ -134,7 +191,8 @@ Analyzes an Instagram video using AI.
 **Parameters:**
 - `url` (string, required): Instagram video URL
 - `analysis_type` (string, optional): Type of analysis
-  - `comprehensive` (default): Complete analysis
+  - `comprehensive` (default): Complete analysis with editing insights
+  - `editing_analysis` ⭐: Deep editing analysis with replication guide
   - `transcription`: Audio transcription only
   - `visual_description`: Visual content analysis
   - `summary`: Concise overview
