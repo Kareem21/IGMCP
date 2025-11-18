@@ -2,21 +2,21 @@
 """
 Instagram Video Analyzer MCP Server
 
-Este servidor MCP fornece ferramentas para análise de vídeos do Instagram usando IA.
-Conecta-se à API do Instagram Video Analyzer para processar vídeos e retornar análises detalhadas.
+This MCP server provides tools for analyzing Instagram videos using AI.
+Connects to the Instagram Video Analyzer API to process videos and return detailed analyses.
 
-Ferramentas disponíveis:
-- analyze_instagram_video: Análise completa de vídeo
-- get_video_info: Informações básicas do vídeo
-- get_job_status: Status de um job de análise
-- list_recent_analyses: Lista análises recentes
-- cancel_job: Cancela um job em andamento
-- get_system_stats: Estatísticas do sistema
+Available Tools:
+- analyze_instagram_video: Complete video analysis
+- get_video_info: Basic video information
+- get_job_status: Analysis job status
+- list_recent_analyses: List recent analyses
+- cancel_job: Cancel a running job
+- get_system_stats: System statistics
 
-Recursos disponíveis:
-- analysis://{job_id}: Resultado de uma análise específica
-- jobs://recent: Lista de jobs recentes
-- stats://system: Estatísticas do sistema
+Available Resources:
+- analysis://{job_id}: Result of a specific analysis
+- jobs://recent: List of recent jobs
+- stats://system: System statistics
 """
 
 import asyncio
@@ -33,26 +33,26 @@ from pydantic import BaseModel, Field
 from mcp.server.fastmcp import FastMCP, Context
 from mcp.server.models import InitializationOptions
 
-# Configuração de logging
+# Logging configuration
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Configurações do servidor
+# Server configuration
 API_BASE_URL = "http://localhost:8000"
-REQUEST_TIMEOUT = 300.0  # 5 minutos
+REQUEST_TIMEOUT = 300.0  # 5 minutes
 MAX_RETRIES = 3
 
-# Modelos Pydantic para validação
+# Pydantic models for validation
 class AnalysisRequest(BaseModel):
-    """Modelo para requisição de análise"""
-    url: str = Field(description="URL do vídeo do Instagram")
+    """Model for analysis request"""
+    url: str = Field(description="Instagram video URL")
     analysis_type: str = Field(
         default="comprehensive",
-        description="Tipo de análise: comprehensive, summary, transcription, visual_description"
+        description="Analysis type: comprehensive, summary, transcription, visual_description, editing_analysis"
     )
 
 class JobStatusResponse(BaseModel):
-    """Modelo para resposta de status do job"""
+    """Model for job status response"""
     job_id: str
     status: str
     progress: int
@@ -63,7 +63,7 @@ class JobStatusResponse(BaseModel):
     analysis_result: Optional[Dict[str, Any]] = None
 
 class SystemStats(BaseModel):
-    """Modelo para estatísticas do sistema"""
+    """Model for system statistics"""
     total_jobs: int
     completed_jobs: int
     failed_jobs: int
@@ -71,49 +71,49 @@ class SystemStats(BaseModel):
     success_rate: float
     average_processing_time: Optional[float] = None
 
-# Cliente HTTP global
+# Global HTTP client
 http_client: Optional[httpx.AsyncClient] = None
 
 @asynccontextmanager
 async def app_lifespan(server: FastMCP) -> AsyncIterator[Dict[str, Any]]:
-    """Gerencia o ciclo de vida da aplicação"""
+    """Manages application lifecycle"""
     global http_client
-    
-    # Inicialização
-    logger.info("🚀 Iniciando Instagram Video Analyzer MCP Server...")
+
+    # Initialization
+    logger.info("🚀 Starting Instagram Video Analyzer MCP Server...")
     http_client = httpx.AsyncClient(
         base_url=API_BASE_URL,
         timeout=httpx.Timeout(REQUEST_TIMEOUT),
         limits=httpx.Limits(max_connections=10, max_keepalive_connections=5)
     )
-    
-    # Verificar se a API está disponível
+
+    # Check if API is available
     try:
         response = await http_client.get("/health")
         if response.status_code == 200:
-            logger.info("✅ Conexão com API estabelecida")
+            logger.info("✅ Connection to API established")
         else:
-            logger.warning(f"⚠️ API respondeu com status {response.status_code}")
+            logger.warning(f"⚠️ API responded with status {response.status_code}")
     except Exception as e:
-        logger.error(f"❌ Erro ao conectar com API: {e}")
-    
+        logger.error(f"❌ Error connecting to API: {e}")
+
     try:
         yield {"http_client": http_client}
     finally:
-        # Limpeza
-        logger.info("🔄 Encerrando Instagram Video Analyzer MCP Server...")
+        # Cleanup
+        logger.info("🔄 Shutting down Instagram Video Analyzer MCP Server...")
         if http_client:
             await http_client.aclose()
-        logger.info("✅ Servidor encerrado com sucesso")
+        logger.info("✅ Server shut down successfully")
 
-# Criar servidor MCP
+# Create MCP server
 mcp = FastMCP(
     name="Instagram Video Analyzer",
     lifespan=app_lifespan
 )
 
 # ============================================================================
-# FERRAMENTAS (TOOLS)
+# TOOLS
 # ============================================================================
 
 @mcp.tool()
@@ -124,47 +124,47 @@ async def analyze_instagram_video(
     ctx: Context
 ) -> Dict[str, Any]:
     """
-    Analisa um vídeo do Instagram usando IA.
-    
+    Analyze an Instagram video using AI.
+
     Args:
-        url: URL do vídeo do Instagram (reel, IGTV, ou post com vídeo)
-        analysis_type: Tipo de análise - comprehensive, summary, transcription, visual_description
-        
+        url: Instagram video URL (reel, IGTV, or video post)
+        analysis_type: Type of analysis - comprehensive, summary, transcription, visual_description, editing_analysis
+
     Returns:
-        Resultado da análise com job_id e status
+        Analysis result with job_id and status
     """
-    await ctx.info(f"🎬 Iniciando análise de vídeo: {url}")
+    await ctx.info(f"🎬 Starting video analysis: {url}")
     
-    # Validar tipo de análise
-    valid_types = ["comprehensive", "summary", "transcription", "visual_description"]
+    # Validate analysis type
+    valid_types = ["comprehensive", "summary", "transcription", "visual_description", "editing_analysis"]
     if analysis_type not in valid_types:
-        await ctx.error(f"Tipo de análise inválido: {analysis_type}")
-        raise ValueError(f"Tipo de análise deve ser um de: {', '.join(valid_types)}")
+        await ctx.error(f"Invalid analysis type: {analysis_type}")
+        raise ValueError(f"Analysis type must be one of: {', '.join(valid_types)}")
     
-    # Validar URL do Instagram
+    # Validate Instagram URL
     if not any(domain in url for domain in ["instagram.com", "instagr.am"]):
-        await ctx.error("URL não é do Instagram")
-        raise ValueError("URL deve ser do Instagram")
-    
+        await ctx.error("URL is not from Instagram")
+        raise ValueError("URL must be from Instagram")
+
     try:
-        # Fazer requisição para API
+        # Make API request
         payload = {
             "instagram_url": url,
             "analysis_type": analysis_type
         }
-        
+
         response = await http_client.post("/api/video/analyze", json=payload)
-        
+
         if response.status_code == 200:
             result = response.json()
             job_id = result.get("job_id")
-            
-            await ctx.info(f"✅ Job criado com sucesso: {job_id}")
-            
-            # Aguardar conclusão da análise
-            await ctx.info("⏳ Aguardando conclusão da análise...")
+
+            await ctx.info(f"✅ Job created successfully: {job_id}")
+
+            # Wait for analysis completion
+            await ctx.info("⏳ Waiting for analysis completion...")
             final_result = await _wait_for_completion(job_id, ctx)
-            
+
             return {
                 "success": True,
                 "job_id": job_id,
@@ -172,15 +172,15 @@ async def analyze_instagram_video(
                 "analysis": final_result
             }
         else:
-            error_msg = f"Erro na API: {response.status_code} - {response.text}"
+            error_msg = f"API error: {response.status_code} - {response.text}"
             await ctx.error(error_msg)
             return {
                 "success": False,
                 "error": error_msg
             }
-            
+
     except Exception as e:
-        error_msg = f"Erro ao processar análise: {str(e)}"
+        error_msg = f"Error processing analysis: {str(e)}"
         await ctx.error(error_msg)
         return {
             "success": False,
@@ -190,30 +190,30 @@ async def analyze_instagram_video(
 @mcp.tool()
 async def get_job_status(job_id: str, *, ctx: Context) -> Dict[str, Any]:
     """
-    Verifica o status de um job de análise.
-    
+    Check the status of an analysis job.
+
     Args:
-        job_id: ID do job de análise
-        
+        job_id: Analysis job ID
+
     Returns:
-        Status atual do job
+        Current job status
     """
-    await ctx.debug(f"🔍 Verificando status do job: {job_id}")
-    
+    await ctx.debug(f"🔍 Checking job status: {job_id}")
+
     try:
         response = await http_client.get(f"/api/video/status/{job_id}")
-        
+
         if response.status_code == 200:
             result = response.json()
-            await ctx.debug(f"Status obtido: {result.get('status')}")
+            await ctx.debug(f"Status retrieved: {result.get('status')}")
             return result
         else:
-            error_msg = f"Erro ao obter status: {response.status_code}"
+            error_msg = f"Error retrieving status: {response.status_code}"
             await ctx.error(error_msg)
             return {"error": error_msg}
-            
+
     except Exception as e:
-        error_msg = f"Erro ao verificar status: {str(e)}"
+        error_msg = f"Error checking status: {str(e)}"
         await ctx.error(error_msg)
         return {"error": error_msg}
 
@@ -225,249 +225,249 @@ async def list_recent_analyses(
     ctx: Context
 ) -> Dict[str, Any]:
     """
-    Lista análises recentes.
-    
+    List recent analyses.
+
     Args:
-        limit: Número máximo de análises a retornar (padrão: 10)
-        page: Página para paginação (padrão: 1)
-        
+        limit: Maximum number of analyses to return (default: 10)
+        page: Page for pagination (default: 1)
+
     Returns:
-        Lista de análises recentes
+        List of recent analyses
     """
-    await ctx.debug(f"📋 Listando análises recentes (limit: {limit}, page: {page})")
-    
+    await ctx.debug(f"📋 Listing recent analyses (limit: {limit}, page: {page})")
+
     try:
         params = {"per_page": limit, "page": page}
         response = await http_client.get("/api/jobs", params=params)
-        
+
         if response.status_code == 200:
             result = response.json()
-            await ctx.info(f"✅ Encontradas {len(result.get('jobs', []))} análises")
+            await ctx.info(f"✅ Found {len(result.get('jobs', []))} analyses")
             return result
         else:
-            error_msg = f"Erro ao listar análises: {response.status_code}"
+            error_msg = f"Error listing analyses: {response.status_code}"
             await ctx.error(error_msg)
             return {"error": error_msg}
-            
+
     except Exception as e:
-        error_msg = f"Erro ao listar análises: {str(e)}"
+        error_msg = f"Error listing analyses: {str(e)}"
         await ctx.error(error_msg)
         return {"error": error_msg}
 
 @mcp.tool()
 async def cancel_job(job_id: str, *, ctx: Context) -> Dict[str, Any]:
     """
-    Cancela um job de análise em andamento.
-    
+    Cancel a running analysis job.
+
     Args:
-        job_id: ID do job a ser cancelado
-        
+        job_id: ID of the job to cancel
+
     Returns:
-        Resultado da operação de cancelamento
+        Result of the cancellation operation
     """
-    await ctx.info(f"🛑 Cancelando job: {job_id}")
-    
+    await ctx.info(f"🛑 Cancelling job: {job_id}")
+
     try:
         response = await http_client.post(f"/api/jobs/{job_id}/cancel")
-        
+
         if response.status_code == 200:
-            await ctx.info("✅ Job cancelado com sucesso")
-            return {"success": True, "message": "Job cancelado com sucesso"}
+            await ctx.info("✅ Job cancelled successfully")
+            return {"success": True, "message": "Job cancelled successfully"}
         else:
-            error_msg = f"Erro ao cancelar job: {response.status_code}"
+            error_msg = f"Error cancelling job: {response.status_code}"
             await ctx.error(error_msg)
             return {"success": False, "error": error_msg}
-            
+
     except Exception as e:
-        error_msg = f"Erro ao cancelar job: {str(e)}"
+        error_msg = f"Error cancelling job: {str(e)}"
         await ctx.error(error_msg)
         return {"success": False, "error": error_msg}
 
 @mcp.tool()
 async def get_system_stats(*, ctx: Context) -> Dict[str, Any]:
     """
-    Obtém estatísticas do sistema de análise.
-    
+    Get analysis system statistics.
+
     Returns:
-        Estatísticas do sistema
+        System statistics
     """
-    await ctx.debug("📊 Obtendo estatísticas do sistema")
-    
+    await ctx.debug("📊 Retrieving system statistics")
+
     try:
         response = await http_client.get("/api/jobs/stats")
-        
+
         if response.status_code == 200:
             result = response.json()
-            await ctx.debug("✅ Estatísticas obtidas")
+            await ctx.debug("✅ Statistics retrieved")
             return result
         else:
-            error_msg = f"Erro ao obter estatísticas: {response.status_code}"
+            error_msg = f"Error retrieving statistics: {response.status_code}"
             await ctx.error(error_msg)
             return {"error": error_msg}
-            
+
     except Exception as e:
-        error_msg = f"Erro ao obter estatísticas: {str(e)}"
+        error_msg = f"Error retrieving statistics: {str(e)}"
         await ctx.error(error_msg)
         return {"error": error_msg}
 
 @mcp.tool()
 async def get_video_info(url: str, *, ctx: Context) -> Dict[str, Any]:
     """
-    Obtém informações básicas de um vídeo do Instagram sem fazer análise completa.
-    
+    Get basic information from an Instagram video without full analysis.
+
     Args:
-        url: URL do vídeo do Instagram
-        
+        url: Instagram video URL
+
     Returns:
-        Informações básicas do vídeo
+        Basic video information
     """
-    await ctx.info(f"ℹ️ Obtendo informações do vídeo: {url}")
-    
-    # Validar URL do Instagram
+    await ctx.info(f"ℹ️ Retrieving video information: {url}")
+
+    # Validate Instagram URL
     if not any(domain in url for domain in ["instagram.com", "instagr.am"]):
-        await ctx.error("URL não é do Instagram")
-        raise ValueError("URL deve ser do Instagram")
-    
+        await ctx.error("URL is not from Instagram")
+        raise ValueError("URL must be from Instagram")
+
     try:
-        # Por enquanto, retorna informações básicas
-        # Em uma implementação completa, isso poderia usar o Instaloader diretamente
+        # For now, return basic information
+        # In a complete implementation, this could use Instaloader directly
         return {
             "url": url,
             "platform": "Instagram",
-            "status": "URL válida",
-            "note": "Para análise completa, use analyze_instagram_video"
+            "status": "Valid URL",
+            "note": "For complete analysis, use analyze_instagram_video"
         }
-        
+
     except Exception as e:
-        error_msg = f"Erro ao obter informações: {str(e)}"
+        error_msg = f"Error retrieving information: {str(e)}"
         await ctx.error(error_msg)
         return {"error": error_msg}
 
 # ============================================================================
-# RECURSOS (RESOURCES)
+# RESOURCES
 # ============================================================================
 
 @mcp.resource("analysis://{job_id}")
 async def get_analysis_result(job_id: str) -> str:
     """
-    Obtém o resultado de uma análise específica.
-    
+    Get the result of a specific analysis.
+
     Args:
-        job_id: ID do job de análise
-        
+        job_id: Analysis job ID
+
     Returns:
-        Resultado da análise em formato JSON
+        Analysis result in JSON format
     """
     try:
         response = await http_client.get(f"/api/video/status/{job_id}")
-        
+
         if response.status_code == 200:
             result = response.json()
             return json.dumps(result, indent=2, ensure_ascii=False)
         else:
-            return json.dumps({"error": f"Erro ao obter análise: {response.status_code}"})
-            
+            return json.dumps({"error": f"Error retrieving analysis: {response.status_code}"})
+
     except Exception as e:
-        return json.dumps({"error": f"Erro ao obter análise: {str(e)}"})
+        return json.dumps({"error": f"Error retrieving analysis: {str(e)}"})
 
 @mcp.resource("jobs://recent")
 async def get_recent_jobs() -> str:
     """
-    Obtém lista de jobs recentes.
-    
+    Get list of recent jobs.
+
     Returns:
-        Lista de jobs em formato JSON
+        List of jobs in JSON format
     """
     try:
         response = await http_client.get("/api/jobs?per_page=20")
-        
+
         if response.status_code == 200:
             result = response.json()
             return json.dumps(result, indent=2, ensure_ascii=False)
         else:
-            return json.dumps({"error": f"Erro ao obter jobs: {response.status_code}"})
-            
+            return json.dumps({"error": f"Error retrieving jobs: {response.status_code}"})
+
     except Exception as e:
-        return json.dumps({"error": f"Erro ao obter jobs: {str(e)}"})
+        return json.dumps({"error": f"Error retrieving jobs: {str(e)}"})
 
 @mcp.resource("stats://system")
 async def get_system_statistics() -> str:
     """
-    Obtém estatísticas do sistema.
-    
+    Get system statistics.
+
     Returns:
-        Estatísticas em formato JSON
+        Statistics in JSON format
     """
     try:
         response = await http_client.get("/api/jobs/stats")
-        
+
         if response.status_code == 200:
             result = response.json()
             return json.dumps(result, indent=2, ensure_ascii=False)
         else:
-            return json.dumps({"error": f"Erro ao obter estatísticas: {response.status_code}"})
-            
+            return json.dumps({"error": f"Error retrieving statistics: {response.status_code}"})
+
     except Exception as e:
-        return json.dumps({"error": f"Erro ao obter estatísticas: {str(e)}"})
+        return json.dumps({"error": f"Error retrieving statistics: {str(e)}"})
 
 # ============================================================================
-# FUNÇÕES AUXILIARES
+# HELPER FUNCTIONS
 # ============================================================================
 
 async def _wait_for_completion(job_id: str, ctx: Context, max_wait: int = 300) -> Dict[str, Any]:
     """
-    Aguarda a conclusão de um job.
-    
+    Wait for job completion.
+
     Args:
-        job_id: ID do job
-        ctx: Contexto para logging
-        max_wait: Tempo máximo de espera em segundos
-        
+        job_id: Job ID
+        ctx: Context for logging
+        max_wait: Maximum wait time in seconds
+
     Returns:
-        Resultado da análise
+        Analysis result
     """
     waited = 0
     while waited < max_wait:
         try:
             response = await http_client.get(f"/api/video/status/{job_id}")
-            
+
             if response.status_code == 200:
                 status_data = response.json()
                 status = status_data.get("status")
                 progress = status_data.get("progress", 0)
-                
-                await ctx.debug(f"Status: {status}, Progresso: {progress}%")
-                
+
+                await ctx.debug(f"Status: {status}, Progress: {progress}%")
+
                 if status == "completed":
-                    await ctx.info("🎉 Análise concluída com sucesso!")
+                    await ctx.info("🎉 Analysis completed successfully!")
                     return status_data.get("analysis_result", {})
                 elif status == "failed":
-                    error = status_data.get("error_message", "Erro desconhecido")
-                    await ctx.error(f"Análise falhou: {error}")
-                    raise Exception(f"Análise falhou: {error}")
-                
-                # Aguardar antes da próxima verificação
+                    error = status_data.get("error_message", "Unknown error")
+                    await ctx.error(f"Analysis failed: {error}")
+                    raise Exception(f"Analysis failed: {error}")
+
+                # Wait before next check
                 await asyncio.sleep(5)
                 waited += 5
             else:
-                await ctx.error(f"Erro ao verificar status: {response.status_code}")
-                raise Exception(f"Erro ao verificar status: {response.status_code}")
-                
+                await ctx.error(f"Error checking status: {response.status_code}")
+                raise Exception(f"Error checking status: {response.status_code}")
+
         except Exception as e:
-            await ctx.error(f"Erro durante espera: {str(e)}")
+            await ctx.error(f"Error during wait: {str(e)}")
             raise
-    
-    await ctx.error("Timeout aguardando conclusão da análise")
-    raise Exception("Timeout aguardando conclusão da análise")
+
+    await ctx.error("Timeout waiting for analysis completion")
+    raise Exception("Timeout waiting for analysis completion")
 
 # ============================================================================
-# EXECUÇÃO PRINCIPAL
+# MAIN EXECUTION
 # ============================================================================
 
 def main():
-    """Ponto de entrada principal do servidor MCP"""
+    """Main entry point for the MCP server"""
     logger.info("🎬 Instagram Video Analyzer MCP Server")
-    logger.info("📡 Conectando à API em: " + API_BASE_URL)
+    logger.info("📡 Connecting to API at: " + API_BASE_URL)
     mcp.run()
 
 if __name__ == "__main__":

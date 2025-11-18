@@ -148,66 +148,167 @@ class VideoAnalyzer:
         """
         prompts = {
             "comprehensive": """
-                Analise este vídeo de forma abrangente e forneça:
-                
-                1. **Resumo Geral**: Descreva o conteúdo principal do vídeo em 2-3 frases
-                
-                2. **Análise Visual**: 
-                   - Descrição das cenas principais
-                   - Objetos, pessoas ou elementos visuais importantes
-                   - Qualidade e estilo visual
-                
-                3. **Análise de Áudio**: 
-                   - Transcrição de falas ou narração (se houver)
-                   - Música de fundo ou efeitos sonoros
-                   - Tom e emoção do áudio
-                
-                4. **Temas e Mensagens**:
-                   - Temas principais abordados
-                   - Mensagem ou propósito do vídeo
-                   - Público-alvo aparente
-                
-                5. **Timestamps Importantes**: 
-                   - Momentos-chave com timestamps (formato MM:SS)
-                   - Mudanças significativas de cena ou tópico
-                
-                6. **Insights e Análise**:
-                   - Contexto cultural ou social
-                   - Técnicas de produção notáveis
-                   - Impacto emocional ou persuasivo
-                
-                Formate sua resposta de forma clara e estruturada em português.
+                Provide a comprehensive analysis of this video:
+
+                1. **General Summary**: Describe the main content of the video in 2-3 sentences
+
+                2. **Visual Analysis**:
+                   - Description of main scenes
+                   - Important objects, people, or visual elements
+                   - Visual quality and style
+
+                3. **Audio Analysis**:
+                   - Transcription of speech or narration (if any)
+                   - Background music or sound effects
+                   - Tone and emotion of audio
+
+                4. **Editing Analysis**:
+                   - Types of cuts used (jump cuts, match cuts, fast/slow cuts)
+                   - Editing rhythm and speed (cuts per second, overall pacing)
+                   - Transitions between scenes (straight cuts, fades, wipes, etc.)
+                   - Use of B-roll and secondary footage
+                   - Editing style (dynamic, cinematic, documentary, etc.)
+
+                5. **Themes and Messages**:
+                   - Main themes covered
+                   - Video message or purpose
+                   - Apparent target audience
+
+                6. **Important Timestamps**:
+                   - Key moments with timestamps (MM:SS format)
+                   - Significant scene or topic changes
+
+                7. **Insights and Analysis**:
+                   - Cultural or social context
+                   - Notable production techniques
+                   - Emotional or persuasive impact
+
+                Format your response clearly and in a structured manner.
             """,
             
             "summary": """
-                Forneça um resumo conciso deste vídeo incluindo:
-                1. Descrição do conteúdo principal (2-3 frases)
-                2. Principais pontos ou mensagens
-                3. Duração aproximada e qualidade visual
-                4. Público-alvo sugerido
-                
-                Responda em português de forma clara e objetiva.
+                Provide a concise summary of this video including:
+                1. Description of main content (2-3 sentences)
+                2. Main points or messages
+                3. Approximate duration and visual quality
+                4. Suggested target audience
+
+                Respond clearly and objectively.
             """,
-            
+
             "transcription": """
-                Transcreva todo o áudio deste vídeo, incluindo:
-                1. Falas e narração completas
-                2. Timestamps para cada segmento (formato MM:SS)
-                3. Descrição de música de fundo ou efeitos sonoros
-                4. Indicação de pausas ou mudanças de tom
-                
-                Formate como uma transcrição profissional em português.
+                Transcribe all audio from this video, including:
+                1. Complete speech and narration
+                2. Timestamps for each segment (MM:SS format)
+                3. Description of background music or sound effects
+                4. Indication of pauses or tone changes
+
+                Format as a professional transcription.
             """,
-            
+
             "visual_description": """
-                Descreva detalhadamente os elementos visuais deste vídeo:
-                1. Descrição de cada cena principal
-                2. Pessoas, objetos e cenários
-                3. Cores, iluminação e estilo visual
-                4. Movimentos de câmera e transições
-                5. Texto ou gráficos visíveis
-                
-                Seja específico e detalhado na descrição visual.
+                Describe in detail the visual elements of this video:
+                1. Description of each main scene
+                2. People, objects, and settings
+                3. Colors, lighting, and visual style
+                4. Camera movements and transitions
+                5. Visible text or graphics
+
+                Be specific and detailed in the visual description.
+            """,
+
+            "editing_analysis": """
+                Perform a DEEP EDITING ANALYSIS of this video, focusing exclusively on editing techniques and style:
+
+                ## 1. CUT TYPES AND TRANSITIONS
+                - **Cuts Used**: Identify all types (jump cuts, match cuts, L-cuts, J-cuts, smash cuts, cross cuts)
+                - **Cut Frequency**: Approximately how many cuts per minute? Is the video fast or slow-paced?
+                - **Transitions**: Types used (straight cuts, dissolve/fade, wipe, dip to black, etc.)
+                - **Cut Patterns**: Does the editor follow any rhythmic or musical pattern?
+
+                ## 2. RHYTHM AND PACING (SPEED)
+                - **Overall Speed**: Fast/dynamic editing vs slow/contemplative
+                - **Rhythm Variation**: How the pace changes throughout the video
+                - **Cut Timing**: Cuts on the beat of music? Audio synchronization?
+                - **Average Take Duration**: Short takes (<2s) vs long takes (>5s)
+                - **Acceleration/Deceleration**: Moments where pace intentionally changes
+
+                ## 3. EDITING STYLE
+                - **General Style**: Cinematic, documentary, music video, vlog, tutorial, corporate
+                - **Influences**: Resembles YouTube/TikTok/Instagram editing? Specific creator's style?
+                - **Continuity**: Invisible editing (smooth continuity) or visible jump cuts?
+                - **Energy**: High energy (MTV style) vs calm (documentary)
+
+                ## 4. B-ROLL AND SECONDARY FOOTAGE
+                - **B-Roll Usage**: Frequency and purpose of B-roll
+                - **B-Roll Types**: Coverage footage, visual illustrations, stock footage
+                - **Integration**: How B-roll connects with main narrative
+                - **Timing**: When and for how long B-roll appears
+
+                ## 5. EDITING EFFECTS
+                - **Speed Ramping**: Slow motion or time lapse?
+                - **Dynamic Zoom**: Artificial zooms in editing (punch-ins)
+                - **Reframing**: Post-production frame repositioning
+                - **Glitches/VHS/Retro**: Stylistic distortion effects
+                - **Split Screen**: Multiple simultaneous images
+
+                ## 6. COLOR TREATMENT (COLOR GRADING)
+                - **Color Palette**: Warm/cold colors, high/low saturation
+                - **LUT or Preset**: Seems to use specific preset? (teal & orange, vintage, etc.)
+                - **Consistency**: Consistent grading or varies by scene?
+                - **Mood/Atmosphere**: How color affects the video's feeling
+
+                ## 7. GRAPHIC ELEMENTS AND MOTION GRAPHICS
+                - **Text Overlays**: Titles, captions, on-screen keywords
+                - **Lower Thirds**: People identification or information
+                - **Animations**: Motion graphics, animated icons, graphics
+                - **Graphics Style**: Minimalist, bold, retro, modern
+
+                ## 8. CAMERA WORK (Shooting Style)
+                - **Shot Types**: Close-ups, medium shots, wide shots - proportion of each
+                - **Camera Movement**: Handheld/shaky, gimbal/stabilized, tripod/static
+                - **Camera Angles**: Eye-level, low angle, high angle, dutch angle
+                - **Shooting Quality**: Professional quality, semi-pro, smartphone
+
+                ## 9. AUDIO EDITING
+                - **Sound Mixing**: Balance between voice, music, and effects
+                - **Sound Design**: Sound effects (whooshes, hits, impacts)
+                - **Music**: How music influences editing rhythm
+                - **Voice Treatment**: Voice processing (compression, EQ, reverb)
+
+                ## 10. ADVANCED TECHNIQUES
+                - **Parallel Montage**: Intercutting between multiple narrative lines
+                - **Mise-en-scène**: Scene composition and art direction
+                - **Visual Storytelling**: How editing tells the story visually
+                - **Retention Tricks**: Techniques to maintain attention (pattern interrupt, curiosity gaps)
+
+                ## 11. COMPARATIVE ANALYSIS
+                - **Style References**: This editing style resembles which creator, film, or platform?
+                - **Trends**: Uses current editing trends? (TikTok cuts, YouTube pacing)
+                - **Originality**: What is unique about this editing?
+
+                ## 12. METRICS AND PATTERNS
+                - **ASL (Average Shot Length)**: Average duration of each shot
+                - **Cuts per Minute**: Cuts per minute (CPM)
+                - **Screen Time Distribution**: Time distribution among different shot types
+                - **Pattern Recognition**: Repeated editing patterns
+
+                ## 13. PRACTICAL INSIGHTS FOR REPLICATION
+                - **Likely Software**: What software was likely used (Premiere, Final Cut, DaVinci, CapCut)
+                - **Skill Level**: Basic, intermediate, or advanced editing?
+                - **Estimated Time**: How long would it take to edit something similar
+                - **Replication Tips**: How an editor could replicate this style
+                - **Presets/Plugins**: Possible presets or plugins used
+
+                ## 14. TEMPORAL ANALYSIS WITH TIMESTAMPS
+                Provide a timeline with timestamps (MM:SS) showing:
+                - Significant changes in editing style
+                - Particularly notable editing moments
+                - Specific examples of techniques mentioned above
+
+                **IMPORTANT**: Be EXTREMELY specific and detailed. Use concrete examples with timestamps.
+                Think like a professional editor analyzing another editor's work to learn and replicate the style.
+                Format your response clearly and in a structured manner.
             """
         }
         
@@ -216,35 +317,62 @@ class VideoAnalyzer:
     def _parse_analysis_response(self, response_text: str, analysis_type: str) -> Dict[str, Any]:
         """
         Parse and structure the analysis response.
-        
+
         Args:
             response_text: Raw response from Gemini
             analysis_type: Type of analysis performed
-            
+
         Returns:
             Structured analysis data
         """
         # Basic parsing - can be enhanced with more sophisticated NLP
         sections = {}
-        
+
         if analysis_type == "comprehensive":
             # Try to extract sections based on headers
             import re
-            
+
             patterns = {
                 "resumo": r"\*\*Resumo Geral\*\*:?\s*(.*?)(?=\*\*|$)",
                 "visual": r"\*\*Análise Visual\*\*:?\s*(.*?)(?=\*\*|$)",
                 "audio": r"\*\*Análise de Áudio\*\*:?\s*(.*?)(?=\*\*|$)",
+                "edicao": r"\*\*Análise de Edição\*\*:?\s*(.*?)(?=\*\*|$)",
                 "temas": r"\*\*Temas e Mensagens\*\*:?\s*(.*?)(?=\*\*|$)",
                 "timestamps": r"\*\*Timestamps Importantes\*\*:?\s*(.*?)(?=\*\*|$)",
                 "insights": r"\*\*Insights e Análise\*\*:?\s*(.*?)(?=\*\*|$)"
             }
-            
+
             for key, pattern in patterns.items():
                 match = re.search(pattern, response_text, re.DOTALL | re.IGNORECASE)
                 if match:
                     sections[key] = match.group(1).strip()
-        
+
+        elif analysis_type == "editing_analysis":
+            # Extract editing-specific sections
+            import re
+
+            patterns = {
+                "cortes_transicoes": r"## 1\. TIPOS DE CORTES E TRANSIÇÕES\s*(.*?)(?=##|$)",
+                "ritmo_pacing": r"## 2\. RITMO E PACING.*?\s*(.*?)(?=##|$)",
+                "estilo": r"## 3\. ESTILO DE EDIÇÃO\s*(.*?)(?=##|$)",
+                "broll": r"## 4\. B-ROLL E FOOTAGE SECUNDÁRIO\s*(.*?)(?=##|$)",
+                "efeitos": r"## 5\. EFEITOS DE EDIÇÃO\s*(.*?)(?=##|$)",
+                "color_grading": r"## 6\. TRATAMENTO DE COR.*?\s*(.*?)(?=##|$)",
+                "graficos": r"## 7\. ELEMENTOS GRÁFICOS.*?\s*(.*?)(?=##|$)",
+                "camera": r"## 8\. TRABALHO DE CÂMERA.*?\s*(.*?)(?=##|$)",
+                "audio": r"## 9\. EDIÇÃO DE ÁUDIO\s*(.*?)(?=##|$)",
+                "tecnicas_avancadas": r"## 10\. TÉCNICAS AVANÇADAS\s*(.*?)(?=##|$)",
+                "comparativa": r"## 11\. ANÁLISE COMPARATIVA\s*(.*?)(?=##|$)",
+                "metricas": r"## 12\. MÉTRICAS E PADRÕES\s*(.*?)(?=##|$)",
+                "replicacao": r"## 13\. INSIGHTS PRÁTICOS PARA REPLICAÇÃO\s*(.*?)(?=##|$)",
+                "timeline": r"## 14\. ANÁLISE TEMPORAL COM TIMESTAMPS\s*(.*?)(?=##|$)"
+            }
+
+            for key, pattern in patterns.items():
+                match = re.search(pattern, response_text, re.DOTALL | re.IGNORECASE)
+                if match:
+                    sections[key] = match.group(1).strip()
+
         return {
             "sections": sections,
             "full_text": response_text,
